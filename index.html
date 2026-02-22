@@ -65,9 +65,10 @@
 <div class="space-y-1.5">
 <label class="text-[10px] uppercase tracking-widest text-primary font-bold ml-1">Identity</label>
 <div class="relative group">
-<input class="w-full bg-transparent border-b border-slate-700 focus:border-primary focus:ring-0 transition-all py-3 px-1 text-slate-100 placeholder:text-slate-500 font-light" placeholder="Email Address" type="email"/>
+<input id="email" class="w-full bg-transparent border-b border-slate-700 focus:border-primary focus:ring-0 transition-all py-3 px-1 text-slate-100 placeholder:text-slate-500 font-light" placeholder="Email Address" type="email"/>
 <span class="material-symbols-outlined absolute right-2 top-3 text-slate-500 text-sm">alternate_email</span>
 </div>
+<p id="emailError" class="text-red-500 text-[10px] mt-1 hidden font-bold tracking-wide">Invalid email format</p>
 </div>
 <div class="space-y-1.5">
 <div class="flex justify-between items-center ml-1">
@@ -75,11 +76,18 @@
 <a class="text-[10px] uppercase tracking-widest text-slate-500 hover:text-primary transition-colors" href="#">Forgot?</a>
 </div>
 <div class="relative group">
-<input class="w-full bg-transparent border-b border-slate-700 focus:border-primary focus:ring-0 transition-all py-3 px-1 text-slate-100 placeholder:text-slate-500 font-light" placeholder="Password" type="password"/>
-<span class="material-symbols-outlined absolute right-2 top-3 text-slate-500 text-sm">visibility_off</span>
+<input id="password" class="w-full bg-transparent border-b border-slate-700 focus:border-primary focus:ring-0 transition-all py-3 px-1 text-slate-100 placeholder:text-slate-500 font-light" placeholder="Password" type="password"/>
+<button type="button" id="togglePasswordBtn" class="absolute right-2 top-3 text-slate-500 hover:text-primary transition-colors focus:outline-none">
+<span class="material-symbols-outlined text-sm">visibility_off</span>
+</button>
 </div>
+<p id="passwordError" class="text-red-500 text-[10px] mt-1 hidden font-bold tracking-wide">Password must be at least 8 characters</p>
 </div>
-<button class="w-full gold-gradient rounded-full py-4 text-sm font-bold uppercase tracking-[0.2em] shadow-lg hover:brightness-110 active:scale-95 transition-all mt-4">Sign In</button>
+<div class="flex items-center ml-1 mt-2">
+    <input type="checkbox" id="rememberMe" class="form-checkbox h-4 w-4 text-primary bg-transparent border-slate-700 rounded focus:ring-offset-0 focus:ring-1 focus:ring-primary transition duration-150 ease-in-out cursor-pointer">
+    <label for="rememberMe" class="ml-2 block text-xs text-slate-400 font-light tracking-wide cursor-pointer">Remember me</label>
+</div>
+<button id="signInBtn" class="w-full gold-gradient rounded-full py-4 text-sm font-bold uppercase tracking-[0.2em] shadow-lg hover:brightness-110 active:scale-95 transition-all mt-4 flex items-center justify-center gap-2">Sign In</button>
 </div>
 <div class="flex items-center my-8">
 <div class="flex-1 border-t border-slate-800"></div>
@@ -99,4 +107,74 @@
 <p class="text-slate-400 text-sm">New to the experience? <a class="text-primary font-bold ml-1 hover:underline" href="#">Join now</a></p>
 </div>
 </div>
+<script>
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+    const signInBtn = document.getElementById('signInBtn');
+    const emailError = document.getElementById('emailError');
+    const passwordError = document.getElementById('passwordError');
+
+    // Toggle Password Visibility
+    togglePasswordBtn.addEventListener('click', () => {
+        const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordInput.setAttribute('type', type);
+        const iconSpan = togglePasswordBtn.querySelector('span');
+        iconSpan.textContent = type === 'password' ? 'visibility_off' : 'visibility';
+    });
+
+    // Validation
+    const validateEmail = (email) => {
+        return String(email)
+            .toLowerCase()
+            .match(
+                /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
+            );
+    };
+
+    signInBtn.addEventListener('click', () => {
+        let isValid = true;
+
+        // Reset errors
+        emailInput.classList.remove('border-red-500');
+        emailInput.classList.add('border-slate-700');
+        emailError.classList.add('hidden');
+
+        passwordInput.classList.remove('border-red-500');
+        passwordInput.classList.add('border-slate-700');
+        passwordError.classList.add('hidden');
+
+        // Check Email
+        if (!validateEmail(emailInput.value)) {
+            emailInput.classList.remove('border-slate-700');
+            emailInput.classList.add('border-red-500');
+            emailError.classList.remove('hidden');
+            isValid = false;
+        }
+
+        // Check Password
+        if (passwordInput.value.length < 8) {
+            passwordInput.classList.remove('border-slate-700');
+            passwordInput.classList.add('border-red-500');
+            passwordError.classList.remove('hidden');
+            isValid = false;
+        }
+
+        if (isValid) {
+            // Loading State
+            const originalContent = signInBtn.innerHTML;
+            signInBtn.disabled = true;
+            signInBtn.innerHTML = `<svg class="animate-spin h-5 w-5 text-slate-900" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>`;
+            signInBtn.classList.remove('active:scale-95');
+            signInBtn.classList.add('cursor-not-allowed', 'opacity-80');
+
+            setTimeout(() => {
+                signInBtn.innerHTML = 'Welcome back!';
+            }, 2000);
+        }
+    });
+</script>
 </body></html>
