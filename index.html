@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Artistic Glamour Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Spline+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#c025f4",
+                        "gold-metallic": "#D4AF37",
+                        "background-light": "#f8f5f8",
+                        "background-dark": "#1e1022",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"],
+                        "serif": ["Playfair Display", "serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .liquid-bg { background: linear-gradient(135deg, #1e1022 0%, #301934 25%, #1e1022 50%, #301934 75%, #1e1022 100%); position: relative; overflow: hidden; }
+        .liquid-blob { position: absolute; filter: blur(60px); opacity: 0.6; border-radius: 50%; z-index: 0; }
+        .blob-1 { width: 400px; height: 400px; background: #c025f4; top: -100px; left: -100px; }
+        .blob-2 { width: 300px; height: 300px; background: #D4AF37; bottom: 10%; right: -50px; opacity: 0.3; }
+        .blob-3 { width: 250px; height: 250px; background: #2dd4bf; top: 30%; right: 10%; opacity: 0.2; }
+        .glass-panel { background: rgba(45, 24, 52, 0.4); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(192, 37, 244, 0.1); }
+        .gold-gradient { background: linear-gradient(135deg, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C); background-size: 200% 200%; color: #1e1022; }
+        .floating-element { position: absolute; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); backdrop-filter: blur(4px); border-radius: 50%; z-index: 1; }
+    </style>
+<style>body { min-height: max(884px, 100dvh); }</style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased h-screen overflow-hidden">
+<div class="liquid-bg w-full h-full flex flex-col items-center justify-between p-8 relative">
+<div class="liquid-blob blob-1"></div>
+<div class="liquid-blob blob-2"></div>
+<div class="liquid-blob blob-3"></div>
+<div class="floating-element w-16 h-16 top-20 right-10"></div>
+<div class="floating-element w-8 h-8 bottom-40 left-10"></div>
+<div class="floating-element w-24 h-24 top-1/2 -left-12 opacity-40"></div>
+<div class="relative z-10 w-full flex flex-col items-center pt-12">
+<div class="w-24 h-24 rounded-full bg-gradient-to-tr from-primary to-gold-metallic p-0.5 mb-6">
+<div class="w-full h-full rounded-full bg-background-dark flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmzJqQ5C9r5rc7A0kePoxj5eELIcMfleI6c1YxyRxnlxAx_P17aKEh2VPrZCudM1VIZKGIesk55WTIU3Z5P-CPLqdgDOh3fSq1QqwspreY-YMiPziRK9RTXyLFPLRxiuxSWL_FgSWWiRCA9Go2EcHNPd-VpGmFW06JOlcG_MLiLqVjj0GT0PZYNjRrGa_-_mL2_hb4eBqKr6J4C1rnlORNoVltsjtYI4E9SYuuVH3cD-dxocmzx_AGW8vpTfKwOyUd97_veROsNj2q"/>
+</div>
+</div>
+<h1 class="font-serif text-5xl font-bold tracking-tight text-slate-100 mb-2">Welcome</h1>
+<p class="text-slate-400 font-light tracking-widest uppercase text-xs">Step into the extraordinary</p>
+</div>
+<div class="relative z-10 w-full max-w-sm glass-panel rounded-xl p-8 mb-12 shadow-2xl">
+<div class="space-y-6">
+<div class="space-y-1.5">
+<label class="text-[10px] uppercase tracking-widest text-primary font-bold ml-1">Identity</label>
+<div class="relative group">
+<input class="w-full bg-transparent border-b border-slate-700 focus:border-primary focus:ring-0 transition-all py-3 px-1 text-slate-100 placeholder:text-slate-500 font-light" placeholder="Email Address" type="email"/>
+<span class="material-symbols-outlined absolute right-2 top-3 text-slate-500 text-sm">alternate_email</span>
+</div>
+</div>
+<div class="space-y-1.5">
+<div class="flex justify-between items-center ml-1">
+<label class="text-[10px] uppercase tracking-widest text-primary font-bold">Secret</label>
+<a class="text-[10px] uppercase tracking-widest text-slate-500 hover:text-primary transition-colors" href="#">Forgot?</a>
+</div>
+<div class="relative group">
+<input class="w-full bg-transparent border-b border-slate-700 focus:border-primary focus:ring-0 transition-all py-3 px-1 text-slate-100 placeholder:text-slate-500 font-light" placeholder="Password" type="password"/>
+<span class="material-symbols-outlined absolute right-2 top-3 text-slate-500 text-sm">visibility_off</span>
+</div>
+</div>
+<button class="w-full gold-gradient rounded-full py-4 text-sm font-bold uppercase tracking-[0.2em] shadow-lg hover:brightness-110 active:scale-95 transition-all mt-4">Sign In</button>
+</div>
+<div class="flex items-center my-8">
+<div class="flex-1 border-t border-slate-800"></div>
+<span class="px-4 text-[10px] text-slate-500 uppercase tracking-widest">Connect with</span>
+<div class="flex-1 border-t border-slate-800"></div>
+</div>
+<div class="flex justify-center gap-6">
+<button class="w-12 h-12 rounded-full border border-slate-700 flex items-center justify-center hover:bg-slate-800 transition-colors">
+<svg class="w-5 h-5 fill-slate-100" viewBox="0 0 24 24"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.908 3.152-1.848 4.092-1.188 1.188-2.688 2.04-5.992 2.04-5.28 0-9.444-4.304-9.444-9.576s4.164-9.576 9.444-9.576c2.856 0 5.088 1.128 6.6 2.568l2.304-2.304c-2.028-1.92-5.184-3.408-8.904-3.408-6.72 0-12.48 5.424-12.48 12.144s5.76 12.144 12.48 12.144c3.624 0 6.6-1.188 8.808-3.408 2.28-2.28 3.036-5.46 3.036-7.98 0-.6-.048-1.2-.144-1.74z"></path></svg>
+</button>
+<button class="w-12 h-12 rounded-full border border-slate-700 flex items-center justify-center hover:bg-slate-800 transition-colors">
+<svg class="w-5 h-5 fill-slate-100" viewBox="0 0 24 24"><path d="M17.05 20.28c-.96.95-2.04 1.72-3.23 1.72s-1.44-.68-3.32-.68-2.14.68-3.32.68-2.28-.77-3.23-1.72C1.96 18.25 0 14.88 0 12.03c0-4.63 3.55-7.03 6.94-7.03 1.05 0 2.06.35 3 .35s1.95-.35 3-.35c1.47 0 3.42.44 4.8 2.19-3.24 1.58-2.73 6.3 1.3 7.84-.69 1.74-1.4 3.48-2.99 5.25zM12.03 4.2c0-1.05.42-2.06 1.08-2.81C13.77.72 14.84 0 15.96 0c.1 1.08-.34 2.16-1.04 2.94-.74.84-1.89 1.5-2.89 1.26z"></path></svg>
+</button>
+</div>
+</div>
+<div class="relative z-10 pb-8">
+<p class="text-slate-400 text-sm">New to the experience? <a class="text-primary font-bold ml-1 hover:underline" href="#">Join now</a></p>
+</div>
+</div>
+</body></html>
